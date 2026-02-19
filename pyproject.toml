@@ -1,0 +1,48 @@
+[project]
+name = "docwarp"
+version = "0.1.0"
+description = "Lightweight docstring section injector with extensible decorators and APILifeCycle support"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "docwarp contributors" }]
+dependencies = [
+  "docstring-parser>=0.16",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "ruff>=0.9",
+  "mypy>=1.8",
+]
+
+[build-system]
+requires = ["pdm-backend>=2.4.0"]
+build-backend = "pdm.backend"
+
+[tool.pdm]
+distribution = true
+
+[tool.pdm.build]
+package-dir = "src"
+
+[tool.pdm.scripts]
+test = "pytest -q --cov=docwarp --cov-report=term-missing"
+lint = "ruff check ."
+typecheck = "mypy src tests"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
