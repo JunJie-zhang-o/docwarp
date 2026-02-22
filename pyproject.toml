@@ -8,7 +8,11 @@ license = { text = "MIT" }
 authors = [{ name = "docwarp contributors" }]
 dependencies = [
   "docstring-parser>=0.16",
+  "fire>=0.7",
 ]
+
+[project.scripts]
+docwarp-freeze = "docwarp.cli:main"
 
 [dependency-groups]
 dev = [

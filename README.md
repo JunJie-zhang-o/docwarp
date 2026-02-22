@@ -1,5 +1,7 @@
 # docwarp
 
+[中文说明](README.zh-CN.md)
+
 `docwarp` is a lightweight Python library for dynamic docstring section injection.
 It keeps NumPy-style section formatting and provides an extensible class-based decorator API.
 
@@ -39,6 +41,27 @@ def run() -> None:
     -------
     None
     """
+
+print(run.__doc__)
+```
+
+Actual `run.__doc__` output (after decorators):
+
+```text
+Run command.
+
+Returns
+-------
+None
+
+Version
+-------
+1.0.0 : added
+    Initial release
+
+Cli Examples
+------------
+mycli run --help
 ```
 
 ## Inheritance Example
@@ -65,4 +88,35 @@ pdm run test
 ```bash
 pdm run python examples/basic_usage.py
 pdm run python examples/pytest_compat_demo.py
+```
+
+## CLI: Freeze Dynamic Docs
+
+Use Fire-based CLI to convert decorator-generated docstrings into static source docstrings.
+
+```bash
+docwarp-freeze freeze path/to/file.py --decorator_action=comment
+```
+
+Options and effects:
+- `path` (required): Target Python source file to rewrite.
+- `module_name` (optional): Import name used when loading the target module; use this when runtime imports rely on a specific module name.
+- `decorator_action=comment|delete|keep`: What to do with matched decorators.
+- `decorator_action=comment`: Keep decorators as commented lines (preserve history, disable runtime decorator execution).
+- `decorator_action=delete`: Remove matched decorator lines entirely.
+- `decorator_action=keep`: Keep decorators unchanged; only freeze generated docstrings into static literals.
+- `decorator_patterns="added,changed,deprecated,section"`: Comma-separated substrings used to match decorator expressions. Example: `added,section` matches `@api.added(...)` and `@doc.section(...)`.
+- `write=true|false`: Whether to write rewritten source back to file. `false` runs analysis/rewrite in memory and only returns stats.
+
+CLI examples:
+
+```bash
+# Freeze docstrings and comment matched decorators
+docwarp-freeze freeze demo.py --decorator_action=comment
+
+# Freeze docstrings and delete only lifecycle decorators
+docwarp-freeze freeze demo.py --decorator_action=delete --decorator_patterns=added,changed,deprecated
+
+# Dry-run: do not write file, only return counters
+docwarp-freeze freeze demo.py --write=false
 ```
